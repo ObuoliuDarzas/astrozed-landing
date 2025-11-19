@@ -1,0 +1,68 @@
+@import url('https://fonts.googleapis.com/css2?family=Philosopher:wght@400;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  color: #1f1f1f;
+  background-color: #f8f7fb;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: #f8f7fb;
+}
+
+.slot-wrapper {
+  position: relative;
+  height: 2.75rem;
+  overflow-x: visible;
+  overflow-y: hidden;
+  width: calc(100% + 2.5rem);
+  margin: 0 -1.25rem;
+}
+
+.slot-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  transform: translateY(0);
+}
+
+.slot-text--enter {
+  animation: slot-enter 0.6s ease forwards;
+}
+
+.slot-text--exit {
+  animation: slot-exit 0.6s ease forwards;
+}
+
+@keyframes slot-enter {
+  0% {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slot-exit {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+}
